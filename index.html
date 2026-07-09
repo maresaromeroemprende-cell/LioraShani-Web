@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liora Shani · Joyas & Accesorios</title>
+<meta name="description" content="Joyas que acompañan tu día a día. Acero, plata 925 y oro. Envíos a todo el país desde Jardín América, Misiones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bordo:#6E141F;
+    --bordo-deep:#560E18;
+    --cream:#F7F1E4;
+    --cream-soft:#EFE7D6;
+    --gold:#C6A162;
+    --gold-dim:#A9854A;
+    --ink:#2E2A28;
+    --ink-soft:#6B6058;
+    --maxw:1180px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --disp:"Cinzel",Georgia,"Times New Roman",serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--cream); color:var(--ink); font-family:var(--serif);
+       font-size:19px; line-height:1.7; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:var(--disp); font-weight:500; letter-spacing:.04em; margin:0;}
+  a{color:inherit;} img{max-width:100%; display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+  .eyebrow{font-family:var(--disp); font-size:.72rem; letter-spacing:.34em; text-transform:uppercase; color:var(--gold-dim);}
+  .rule{width:74px; height:1px; background:var(--gold); border:0; margin:26px auto;}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gold); outline-offset:4px;}
+
+  /* ---------- fondo botánico (motivo del logo) ---------- */
+  .botanic{position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:0;}
+  .botanic svg{position:absolute; stroke:var(--gold); fill:none; stroke-width:1.1; opacity:.16;}
+  .bot-a{width:340px; top:-40px; left:-90px; transform:rotate(-12deg);}
+  .bot-b{width:300px; bottom:-60px; right:-70px; transform:rotate(160deg);}
+  .bot-c{width:250px; top:38%; right:-80px; transform:rotate(24deg); opacity:.1;}
+  section.dark .botanic svg{stroke:var(--gold); opacity:.14;}
+
+  nav{position:fixed; inset:0 0 auto 0; z-index:50; display:flex; justify-content:center;
+      transition:background .5s var(--ease), box-shadow .5s var(--ease);}
+  nav.solid{background:rgba(247,241,228,.94); backdrop-filter:blur(8px); box-shadow:0 1px 0 rgba(198,161,98,.35);}
+  .nav-in{width:100%; max-width:var(--maxw); padding:18px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .brand{font-family:var(--disp); letter-spacing:.22em; font-size:.9rem; color:var(--cream); transition:color .5s var(--ease); white-space:nowrap;}
+  nav.solid .brand{color:var(--bordo);}
+  .links{display:flex; gap:28px; list-style:none; margin:0; padding:0;}
+  .links a{text-decoration:none; font-size:.95rem; letter-spacing:.05em; color:var(--cream); opacity:.85; transition:color .5s var(--ease), opacity .3s;}
+  nav.solid .links a{color:var(--ink);}
+  .links a:hover{opacity:1; color:var(--gold);}
+  @media(max-width:860px){.links{display:none;}}
+
+  /* ---------- hero ---------- */
+  header{position:relative; min-height:100svh; display:grid; place-items:center;
+         background:var(--bordo); color:var(--cream); text-align:center; overflow:hidden;}
+  header::after{content:""; position:absolute; left:50%; top:34%; width:120vmax; height:120vmax;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(198,161,98,.20) 0%, rgba(198,161,98,.06) 30%, transparent 62%);
+    opacity:0; animation:glow 2.6s .5s var(--ease) forwards; pointer-events:none; z-index:1;}
+  @keyframes glow{to{opacity:1;}}
+  .hero-in{position:relative; z-index:2; padding:120px 24px;}
+  .star{width:56px; height:56px; margin:0 auto 40px; opacity:0; animation:rise .9s .35s var(--ease) forwards;}
+  .star path{fill:var(--gold);}
+  h1{font-size:clamp(2.9rem,9vw,5.6rem); line-height:1.02; color:var(--gold); letter-spacing:.1em;}
+  h1 span{display:block; opacity:0; animation:rise 1s var(--ease) forwards;}
+  h1 span:nth-child(1){animation-delay:.6s;} h1 span:nth-child(2){animation-delay:.78s;}
+  .tagline{margin:30px 0 0; font-family:var(--disp); font-size:clamp(.7rem,2.4vw,.86rem);
+    letter-spacing:.42em; color:var(--gold); text-transform:uppercase; opacity:0; animation:rise 1s 1.05s var(--ease) forwards;}
+  .hero-sub{margin:34px auto 44px; max-width:30ch; font-style:italic; font-size:1.3rem;
+    color:rgba(247,241,228,.9); opacity:0; animation:rise 1s 1.3s var(--ease) forwards;}
+  .hero-cta{opacity:0; animation:rise 1s 1.5s var(--ease) forwards;}
+  @keyframes rise{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;}}
+  .scroll-hint{position:absolute; bottom:34px; left:50%; transform:translateX(-50%); z-index:2;
+    font-size:.78rem; letter-spacing:.3em; text-transform:uppercase; font-family:var(--disp);
+    color:rgba(198,161,98,.75); opacity:0; animation:rise 1s 2s var(--ease) forwards; text-decoration:none;}
+
+  .btn{display:inline-block; text-decoration:none; font-family:var(--disp); font-size:.76rem;
+    letter-spacing:.24em; text-transform:uppercase; padding:17px 40px; border:1px solid var(--gold);
+    color:var(--gold); background:transparent; transition:background .45s var(--ease), color .45s var(--ease);}
+  .btn:hover{background:var(--gold); color:var(--bordo);}
+  .btn-dark{border-color:var(--bordo); color:var(--bordo);}
+  .btn-dark:hover{background:var(--bordo); color:var(--cream);}
+
+  section{padding:130px 0; position:relative; overflow:hidden;}
+  .center{text-align:center;}
+  h2{font-size:clamp(1.9rem,4.6vw,2.9rem); color:var(--bordo); line-height:1.15;}
+  .lead{max-width:60ch; margin:0 auto; color:var(--ink-soft); font-size:1.2rem;}
+  section.dark{background:var(--bordo); color:var(--cream);}
+  section.dark h2{color:var(--gold);} section.dark .lead{color:rgba(247,241,228,.82);}
+  section.dark .eyebrow{color:var(--gold);}
+
+  #relato{background:var(--cream-soft);}
+  .meaning{display:grid; grid-template-columns:1fr 1fr; margin-top:70px; border:1px solid rgba(198,161,98,.5); background:rgba(247,241,228,.35);}
+  .meaning div{padding:64px 44px; text-align:center;}
+  .meaning div:first-child{border-right:1px solid rgba(198,161,98,.5);}
+  .word{font-family:var(--disp); font-size:1.9rem; color:var(--bordo); letter-spacing:.14em;}
+  .gloss{font-style:italic; font-size:1.35rem; color:var(--gold-dim); margin:12px 0 18px;}
+  .meaning p{margin:0; color:var(--ink-soft);}
+  @media(max-width:760px){.meaning{grid-template-columns:1fr;}
+    .meaning div:first-child{border-right:0; border-bottom:1px solid rgba(198,161,98,.5);}}
+
+  /* catálogo */
+  .filters{display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:44px 0 26px;}
+  .filters button{font-family:var(--disp); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase;
+    padding:13px 26px; background:transparent; border:1px solid rgba(198,161,98,.6); color:var(--ink-soft);
+    cursor:pointer; transition:all .4s var(--ease);}
+  .filters button:hover{border-color:var(--gold); color:var(--bordo);}
+  .filters button[aria-pressed="true"]{background:var(--bordo); border-color:var(--bordo); color:var(--gold);}
+  .toggle{display:flex; justify-content:center; margin-bottom:56px;}
+  .toggle button{background:none; border:0; cursor:pointer; font-family:var(--serif); font-style:italic;
+    font-size:1rem; color:var(--gold-dim); border-bottom:1px solid rgba(198,161,98,.5); padding:2px 4px;}
+  .toggle button:hover{color:var(--bordo);}
+
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:34px;}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr); gap:22px;}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr;}}
+  .piece{border:1px solid rgba(198,161,98,.45); background:var(--cream); display:flex; flex-direction:column;
+    text-decoration:none; transition:border-color .5s var(--ease), transform .5s var(--ease);}
+  .piece:hover{border-color:var(--gold); transform:translateY(-4px);}
+  .piece.hide{display:none;}
+  .shot{position:relative; aspect-ratio:4/5; background:var(--cream-soft); display:grid; place-items:center; overflow:hidden;}
+  .shot img{width:100%; height:100%; object-fit:cover;}
+  .shot span{font-family:var(--disp); font-size:.68rem; letter-spacing:.3em; color:rgba(169,133,74,.75); text-transform:uppercase;}
+  .shot::after{content:""; position:absolute; inset:0;
+    background:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.5) 50%, transparent 62%);
+    transform:translateX(-110%); transition:transform 1s var(--ease);}
+  .piece:hover .shot::after{transform:translateX(110%);}
+  .meta{padding:26px 24px 30px; text-align:center;}
+  .meta h3{font-size:1.22rem; color:var(--ink); letter-spacing:.07em;}
+  .line{font-size:.95rem; font-style:italic; color:var(--gold-dim); margin:7px 0 0;}
+  .price{margin:14px 0 0; font-size:1.02rem; color:var(--ink-soft); letter-spacing:.04em;}
+  .ask{margin-top:16px; font-family:var(--disp); font-size:.66rem; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--bordo); opacity:0; transition:opacity .45s var(--ease);}
+  .piece:hover .ask{opacity:1;}
+
+  /* opiniones */
+  #opiniones{background:var(--cream-soft);}
+  .quotes{display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:76px;}
+  @media(max-width:860px){.quotes{grid-template-columns:1fr;}}
+  .quote{border:1px solid rgba(198,161,98,.45); padding:44px 32px 36px; text-align:center; background:rgba(247,241,228,.5);}
+  .quote .mark{font-family:var(--serif); font-size:3.4rem; line-height:.6; color:var(--gold); display:block; margin-bottom:22px;}
+  .quote p{font-style:italic; font-size:1.16rem; color:var(--ink); margin:0 0 24px;}
+  .stars{color:var(--gold); letter-spacing:.3em; font-size:.8rem;}
+  .who{font-family:var(--disp); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-dim); margin-top:14px;}
+
+  /* galería */
+  .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:70px;}
+  @media(max-width:860px){.gallery{grid-template-columns:repeat(2,1fr);}}
+  .gcell{aspect-ratio:1; border:1px solid rgba(198,161,98,.4); background:rgba(247,241,228,.06);
+    display:grid; place-items:center; overflow:hidden;}
+  section.dark .gcell{background:rgba(247,241,228,.05);}
+  .gcell img{width:100%; height:100%; object-fit:cover;}
+  .gcell span{font-family:var(--disp); font-size:.62rem; letter-spacing:.26em; color:rgba(198,161,98,.75); text-transform:uppercase;}
+
+  /* pasos */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:56px; margin-top:76px;}
+  @media(max-width:760px){.steps{grid-template-columns:1fr; gap:44px;}}
+  .step{text-align:center;}
+  .num{width:62px; height:62px; margin:0 auto 24px; border:1px solid var(--gold); border-radius:50%;
+    display:grid; place-items:center; font-family:var(--disp); color:var(--gold); font-size:1.05rem;}
+  .step h3{font-size:1.18rem; color:var(--cream); margin-bottom:10px;}
+  .step p{margin:0; color:rgba(247,241,228,.75);}
+
+  .contact{text-align:center;}
+  .info{margin-top:56px; display:flex; justify-content:center; gap:44px; flex-wrap:wrap; color:var(--ink-soft); font-size:1.02rem;}
+
+  footer{background:var(--bordo-deep); color:rgba(247,241,228,.68); text-align:center; padding:66px 0 54px;}
+  footer .fbrand{font-family:var(--disp); letter-spacing:.24em; color:var(--gold); font-size:1rem;}
+  footer p{margin:14px 0 0; font-size:.94rem;}
+  footer .credit{margin-top:26px; font-size:.84rem; opacity:.6;}
+
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .9s var(--ease), transform .9s var(--ease);}
+  .reveal.in{opacity:1; transform:none;}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+    .reveal{opacity:1; transform:none;} html{scroll-behavior:auto;}
+    .star,h1 span,.tagline,.hero-sub,.hero-cta,.scroll-hint,header::after{opacity:1;}
+  }
+</style>
+</head>
+<body>
+
+<!-- rama botánica reutilizable: flor + hojas, como el emblema -->
+<svg style="display:none">
+  <symbol id="branch" viewBox="0 0 200 300">
+    <path d="M100 300 V120"/>
+    <path d="M100 210 C70 200 48 178 44 148 C76 152 96 176 100 206"/>
+    <path d="M100 236 C130 226 152 204 156 174 C124 178 104 202 100 232"/>
+    <path d="M100 170 C76 162 60 142 58 118 C82 122 98 142 100 166"/>
+    <path d="M100 120 C82 108 76 84 88 66 C96 78 100 96 100 116"/>
+    <path d="M100 120 C118 108 124 84 112 66 C104 78 100 96 100 116"/>
+    <path d="M100 108 C92 92 96 70 110 58 C112 74 108 94 100 106"/>
+    <path d="M100 62 C94 46 100 28 112 18"/>
+    <path d="M100 62 C106 46 100 28 88 18"/>
+  </symbol>
+</svg>
+
+<nav id="nav">
+  <div class="nav-in">
+    <span class="brand">LIORA SHANI</span>
+    <ul class="links">
+      <li><a href="#relato">El nombre</a></li>
+      <li><a href="#catalogo">Colección</a></li>
+      <li><a href="#opiniones">Opiniones</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#comprar">Cómo comprar</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="botanic" aria-hidden="true">
+    <svg class="bot-a" viewBox="0 0 200 300"><use href="#branch"/></svg>
+    <svg class="bot-b" viewBox="0 0 200 300"><use href="#branch"/></svg>
+  </div>
+  <div class="hero-in">
+    <svg class="star" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M50 0 L56 38 L62 44 L100 50 L62 56 L56 62 L50 100 L44 62 L38 56 L0 50 L38 44 L44 38 Z"/>
+    </svg>
+    <h1><span>LIORA</span><span>SHANI</span></h1>
+    <p class="tagline">Eterna como tu luz</p>
+    <p class="hero-sub">Joyas que acompañan tu día a día.</p>
+    <div class="hero-cta"><a class="btn" href="#catalogo">Ver la colección</a></div>
+  </div>
+  <a class="scroll-hint" href="#relato">Deslizá</a>
+</header>
+
+<section id="relato">
+  <div class="botanic" aria-hidden="true"><svg class="bot-c" viewBox="0 0 200 300"><use href="#branch"/></svg></div>
+  <div class="wrap">
+    <div class="center reveal">
+      <p class="eyebrow">Nuestro nombre</p><hr class="rule">
+      <h2>Detrás de cada nombre<br>hay una historia</h2>
+      <p class="lead" style="margin-top:26px;">La nuestra empieza con la luz. De ahí nacieron nuestros colores y nuestra forma de ver las joyas: pequeñas luces que te acompañan.</p>
+    </div>
+    <div class="meaning reveal">
+      <div><p class="word">LIORA</p><p class="gloss">mi luz</p><p>Aquello que ilumina, incluso en lo cotidiano.</p></div>
+      <div><p class="word">SHANI</p><p class="gloss">carmesí</p><p>El rojo profundo que le da carácter a cada pieza.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="catalogo">
+  <div class="wrap">
+    <div class="center reveal">
+      <p class="eyebrow">La colección</p><hr class="rule">
+      <h2>Encontrá tu joya</h2>
+      <p class="lead" style="margin-top:26px;">Cada línea tiene su momento: el acero para todos los días, la plata para siempre, el oro para atesorar.</p>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filtrar por línea">
+      <button data-filter="todas" aria-pressed="true">Todas</button>
+      <button data-filter="acero" aria-pressed="false">Acero</button>
+      <button data-filter="plata" aria-pressed="false">Plata 925</button>
+      <button data-filter="oro" aria-pressed="false">Oro</button>
+    </div>
+    <div class="toggle reveal"><button id="togglePrecios" type="button">Mostrar precios</button></div>
+    <div class="grid" id="grid"></div>
+    <p class="center reveal" style="margin-top:64px; color:var(--ink-soft); font-style:italic;">
+      ¿No encontrás lo que buscás? Escribinos y te ayudamos a elegir.
+    </p>
+  </div>
+</section>
+
+<section id="opiniones">
+  <div class="botanic" aria-hidden="true"><svg class="bot-b" viewBox="0 0 200 300"><use href="#branch"/></svg></div>
+  <div class="wrap">
+    <div class="center reveal">
+      <p class="eyebrow">Nuestras clientas</p><hr class="rule">
+      <h2>Lo que nos cuentan</h2>
+    </div>
+    <div class="quotes reveal">
+      <div class="quote">
+        <span class="mark">&ldquo;</span>
+        <p>Me lo regalé sin ninguna razón, y es lo que más uso.</p>
+        <div class="stars">★★★★★</div><p class="who">Clienta de Liora Shani</p>
+      </div>
+      <div class="quote">
+        <span class="mark">&ldquo;</span>
+        <p>Llegó hermoso y muy bien envuelto. Vuelvo a comprar.</p>
+        <div class="stars">★★★★★</div><p class="who">Clienta de Liora Shani</p>
+      </div>
+      <div class="quote">
+        <span class="mark">&ldquo;</span>
+        <p>La atención fue hermosa. Me sentí muy acompañada.</p>
+        <div class="stars">★★★★★</div><p class="who">Clienta de Liora Shani</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="dark">
+  <div class="botanic" aria-hidden="true">
+    <svg class="bot-a" viewBox="0 0 200 300"><use href="#branch"/></svg>
+    <svg class="bot-b" viewBox="0 0 200 300"><use href="#branch"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="center reveal">
+      <p class="eyebrow">Galería</p><hr class="rule">
+      <h2>Así las llevan</h2>
+      <p class="lead" style="margin-top:26px;">Etiquetanos en tus fotos y sumate a nuestra galería.</p>
+    </div>
+    <div class="gallery reveal" id="gallery"></div>
+  </div>
+</section>
+
+<section id="comprar" class="dark" style="background:var(--bordo-deep);">
+  <div class="wrap">
+    <div class="center reveal">
+      <p class="eyebrow">Sencillo y cercano</p><hr class="rule">
+      <h2>Cómo comprar</h2>
+      <p class="lead" style="margin-top:26px;">Sin apuros. Te acompañamos a elegir la pieza y coordinamos todo por mensaje.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="num">I</div><h3>Escribinos</h3><p>Contanos qué buscás, para vos o para regalar.</p></div>
+      <div class="step"><div class="num">II</div><h3>Elegimos juntas</h3><p>Te mostramos las piezas disponibles y sus detalles.</p></div>
+      <div class="step"><div class="num">III</div><h3>Recibila</h3><p>Coordinamos el pago y el envío a todo el país.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="botanic" aria-hidden="true"><svg class="bot-c" viewBox="0 0 200 300"><use href="#branch"/></svg></div>
+  <div class="wrap contact reveal">
+    <p class="eyebrow">Estamos para ayudarte</p><hr class="rule">
+    <h2>Encontremos tu próxima joya</h2>
+    <p class="lead" style="margin-top:26px;">Escribinos por WhatsApp o mandanos un mensaje por Instagram. Respondemos con gusto.</p>
+    <div style="margin-top:44px;">
+      <a class="btn btn-dark" id="waMain" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+    </div>
+    <div class="info">
+      <span>Jardín América, Misiones</span>
+      <span>Envíos a todo el país</span>
+      <span><a href="https://instagram.com/liora_shani.oficial" target="_blank" rel="noopener" style="text-decoration:none; border-bottom:1px solid var(--gold);">@liora_shani.oficial</a></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="fbrand">LIORA SHANI</p>
+    <p>Eterna como las promesas.</p>
+    <p class="credit">Jardín América, Misiones, Argentina</p>
+  </div>
+</footer>
+
+<script>
+  /* ============ CONFIGURAR ============ */
+  const WA_NUMBER = "5493743000000";   // número real: país + área, sin "+"
+  const MOSTRAR_PRECIOS = false;       // true = precios visibles al cargar
+
+  // Para usar fotos reales: poner la ruta en "img" (ej: img:"fotos/aros-lumen.jpg")
+  const piezas = [
+    {n:"Aros Lumen",    l:"acero", lt:"Acero dorado", precio:"$18.000", img:""},
+    {n:"Cadena Alba",   l:"acero", lt:"Acero dorado", precio:"$22.000", img:""},
+    {n:"Anillo Aura",   l:"acero", lt:"Acero dorado", precio:"$15.000", img:""},
+    {n:"Pulsera Nube",  l:"acero", lt:"Acero dorado", precio:"$19.000", img:""},
+    {n:"Aros Ronda",    l:"plata", lt:"Plata 925",    precio:"$46.000", img:""},
+    {n:"Cadena Sol",    l:"plata", lt:"Plata 925",    precio:"$58.000", img:""},
+    {n:"Anillo Duna",   l:"plata", lt:"Plata 925",    precio:"$42.000", img:""},
+    {n:"Conjunto Vera", l:"oro",   lt:"Línea firma",  precio:"$120.000", img:""},
+    {n:"Aros Iris",     l:"oro",   lt:"Línea firma",  precio:"$95.000",  img:""}
+  ];
+
+  const galeria = ["","","","","","","",""]; // rutas de fotos de clientas
+
+  /* ============ lógica ============ */
+  let verPrecios = MOSTRAR_PRECIOS;
+
+  const waLink = (pieza) => {
+    const txt = pieza
+      ? `Hola Liora Shani, me interesa la pieza "${pieza}". ¿Me contás más?`
+      : "Hola Liora Shani, quería consultarles por sus joyas.";
+    return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`;
+  };
+  document.getElementById("waMain").href = waLink(null);
+
+  const grid = document.getElementById("grid");
+  const render = () => {
+    grid.innerHTML = piezas.map(p => `
+      <a class="piece reveal in" data-line="${p.l}" href="${waLink(p.n)}" target="_blank" rel="noopener">
+        <div class="shot">${p.img ? `<img src="${p.img}" alt="${p.n}">` : `<span>Foto</span>`}</div>
+        <div class="meta">
+          <h3>${p.n}</h3>
+          <p class="line">${p.lt}</p>
+          <p class="price">${verPrecios ? p.precio : "Consultar"}</p>
+          <p class="ask">Consultar por WhatsApp</p>
+        </div>
+      </a>`).join("");
+    aplicarFiltro();
+  };
+
+  let filtroActual = "todas";
+  const aplicarFiltro = () => {
+    document.querySelectorAll(".piece").forEach(c => {
+      c.classList.toggle("hide", filtroActual !== "todas" && c.dataset.line !== filtroActual);
+    });
+  };
+  document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    filtroActual = b.dataset.filter;
+    aplicarFiltro();
+  }));
+
+  const tp = document.getElementById("togglePrecios");
+  const syncToggle = () => tp.textContent = verPrecios ? "Ocultar precios" : "Mostrar precios";
+  tp.addEventListener("click", () => { verPrecios = !verPrecios; syncToggle(); render(); });
+  syncToggle();
+  render();
+
+  document.getElementById("gallery").innerHTML = galeria.map(src => `
+    <div class="gcell">${src ? `<img src="${src}" alt="Clienta de Liora Shani">` : `<span>Foto</span>`}</div>`).join("");
+
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("solid", window.scrollY > window.innerHeight * 0.7);
+  onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
+
+  const io = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, {threshold:.14});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
